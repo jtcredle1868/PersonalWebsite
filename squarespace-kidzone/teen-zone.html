@@ -1,0 +1,95 @@
+<!-- TEEN ZONE (Grades 9-12) — paste into a Squarespace Code Block (uncheck "Display Source").
+     Needs kidzone.css in Custom CSS. JavaScript in Code Blocks needs a Business plan or higher. -->
+<div class="kz kz-teen" id="kzTeen">
+  <div class="kz-glow" aria-hidden="true"></div>
+  <div class="kz-wrap">
+    <header class="kz-hero">
+      <div class="kz-eyebrow">Grades 9 – 12 · Teen Zone</div>
+      <h1><span><b>Your grades.</b></span><span><b>Your goals.</b></span><span><b>Your move.</b></span></h1>
+      <p class="kz-lede">High school moves fast. Get straight answers, real practice and a tutor who treats you like the capable person you are.</p>
+      <a class="kz-btn" href="#kzTools">Try the tools</a><a class="kz-btn ghost" href="#kzPaths">Find your path</a>
+    </header>
+  </div>
+  <div class="kz-ticker" aria-hidden="true"><div><span>Algebra II</span><span>Chemistry</span><span>SAT</span><span>AP Calculus</span><span>Essay Writing</span><span>Biology</span><span>ACT</span><span>Geometry</span><span>Physics</span><span>College Prep</span><span>Algebra II</span><span>Chemistry</span><span>SAT</span><span>AP Calculus</span><span>Essay Writing</span><span>Biology</span><span>ACT</span><span>Geometry</span><span>Physics</span><span>College Prep</span></div></div>
+
+  <div class="kz-wrap">
+    <section class="kz-section kz-reveal" id="kzTools">
+      <h2 class="kz-title">Tools that actually help.</h2>
+      <p class="kz-sub">No signup. Nothing saved. Just answers.</p>
+      <div class="kz-tools">
+
+        <div class="kz-card"><h3>Final Grade Calculator</h3><p class="kz-hint">What do you need on the final to hit your target?</p>
+          <label class="kz-field">Current grade (%)<input type="number" id="kzCur" min="0" max="200" placeholder="e.g. 84"></label>
+          <label class="kz-field">Target grade (%)<input type="number" id="kzTar" min="0" max="200" placeholder="e.g. 90"></label>
+          <label class="kz-field">Final exam weight (%)<input type="number" id="kzW" min="1" max="100" placeholder="e.g. 20"></label>
+          <button class="kz-calc" id="kzCalc" type="button">Calculate</button>
+          <div class="kz-result" id="kzRes" aria-live="polite">Fill it in and hit calculate.</div>
+        </div>
+
+        <div class="kz-card"><h3>Daily Brain Teaser</h3><p class="kz-hint">SAT/ACT-style practice. Pick an answer.</p>
+          <div class="kz-question" id="kzQ"></div><div class="kz-opts" id="kzOpts"></div>
+          <div class="kz-explain" id="kzEx" aria-live="polite"></div>
+          <button class="kz-next" id="kzNext" type="button">Next question →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kz-section kz-reveal" id="kzPaths">
+      <h2 class="kz-title">What's your goal?</h2>
+      <p class="kz-sub">Pick one. We'll show you how a tutor gets you there.</p>
+      <div class="kz-tabs" role="tablist" aria-label="Goals">
+        <button class="kz-tab" role="tab" aria-selected="true" aria-controls="kzP0" type="button">Raise my grades</button>
+        <button class="kz-tab" role="tab" aria-selected="false" aria-controls="kzP1" type="button">Ace the SAT / ACT</button>
+        <button class="kz-tab" role="tab" aria-selected="false" aria-controls="kzP2" type="button">Get into college</button>
+        <button class="kz-tab" role="tab" aria-selected="false" aria-controls="kzP3" type="button">Write better</button>
+      </div>
+      <div class="kz-path on" id="kzP0" role="tabpanel"><div><h3>Stop guessing. Start improving.</h3><p>Find the exact gaps behind your grades and fix them, one concept at a time.</p><ul><li>Targeted help in the class you're stuck in</li><li>Homework help that teaches, not just answers</li><li>Study systems you'll actually use</li></ul></div><div class="kz-bigno">A+</div></div>
+      <div class="kz-path" id="kzP1" role="tabpanel"><div><h3>Walk in ready.</h3><p>Learn the question patterns, the pacing and the tricks that make test day feel familiar.</p><ul><li>Practice built around your weak spots</li><li>Timing and strategy coaching</li><li>Confidence before the big day</li></ul></div><div class="kz-bigno">1600</div></div>
+      <div class="kz-path" id="kzP2" role="tabpanel"><div><h3>Build a story colleges notice.</h3><p>Plan your courses, polish your applications and get feedback before you hit submit.</p><ul><li>Course planning and prep</li><li>Essay brainstorming and review</li><li>Interview and deadline game plans</li></ul></div><div class="kz-bigno">→ U</div></div>
+      <div class="kz-path" id="kzP3" role="tabpanel"><div><h3>Say it clearly. Say it well.</h3><p>From the five-paragraph essay to the personal statement, learn to make your writing sound like you — only sharper.</p><ul><li>Thesis, structure and evidence</li><li>Editing that you learn from</li><li>Feedback you can use the same day</li></ul></div><div class="kz-bigno">“ ”</div></div>
+    </section>
+
+    <div class="kz-cta kz-reveal">
+      <h2>Ready when you are.</h2>
+      <p>Tell a parent or guardian you want a tutor, then have them reach out and we'll match you with the right fit.</p>
+      <a class="kz-btn" href="/contact">Parents &amp; guardians: book a session</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('kzTeen'); if(!root||root.dataset.ready)return; root.dataset.ready=1;
+  var $=function(id){return document.getElementById(id)};
+  var els=root.querySelectorAll('.kz-reveal');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  /* grade calculator */
+  $('kzCalc').addEventListener('click',function(){
+    var cur=parseFloat($('kzCur').value),tar=parseFloat($('kzTar').value),w=parseFloat($('kzW').value),r=$('kzRes');
+    if([cur,tar,w].some(isNaN)||w<=0||w>100){r.classList.remove('show');r.textContent='Enter all three numbers (weight must be 1–100).';return}
+    var need=(tar-cur*(1-w/100))/(w/100);r.classList.add('show');
+    if(need<=0)r.innerHTML='<strong>You\'re already there.</strong><br>Even a 0 keeps you at or above '+tar+'%. Don\'t push it though.';
+    else if(need>100)r.innerHTML='<strong>'+need.toFixed(1)+'%</strong><br>That\'s over 100, so '+tar+'% isn\'t reachable from the final alone. Ask your teacher about extra credit, or aim a little lower.';
+    else r.innerHTML='<strong>'+need.toFixed(1)+'%</strong><br>That\'s what you need on the final to finish with '+tar+'%.'});
+  /* teaser */
+  var Q=[
+    {q:'If 3x + 5 = 20, what is the value of x?',o:['3','5','15','25/3'],a:1,e:'Subtract 5 from both sides: 3x = 15. Divide by 3: x = 5.'},
+    {q:'A jacket originally costs $40 and is 25% off. What is the sale price?',o:['$10','$25','$30','$35'],a:2,e:'25% of $40 is $10. $40 − $10 = $30.'},
+    {q:'Her argument was so ______ that even her harshest critics nodded in agreement.',o:['flimsy','compelling','vague','hesitant'],a:1,e:'"Even critics nodded" means the argument was persuasive. "Compelling" fits.'},
+    {q:'If f(x) = 2x² − 3, what is f(4)?',o:['13','29','32','61'],a:1,e:'f(4) = 2(16) − 3 = 32 − 3 = 29.'},
+    {q:'A line passes through (0, 2) and (3, 8). What is its slope?',o:['1','2','3','6'],a:1,e:'Slope = (8−2)/(3−0) = 6/3 = 2.'}
+  ];
+  var qi=Math.floor(Date.now()/864e5)%Q.length;
+  function show(){var d=Q[qi];$('kzQ').textContent=d.q;$('kzEx').textContent='';var box=$('kzOpts');box.innerHTML='';
+    d.o.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='kz-opt';b.textContent=String.fromCharCode(65+i)+'.  '+t;
+      b.addEventListener('click',function(){
+        if(i===d.a){b.classList.add('right');[].forEach.call(box.children,function(x){x.disabled=true});$('kzEx').textContent='✅ Correct. '+d.e}
+        else{b.classList.add('wrong');b.disabled=true;$('kzEx').textContent='Not quite. Try again.'}});
+      box.appendChild(b)})}
+  show();$('kzNext').addEventListener('click',function(){qi=(qi+1)%Q.length;show()});
+  /* tabs */
+  var tabs=root.querySelectorAll('.kz-tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
+    root.querySelectorAll('.kz-path').forEach(function(p){p.classList.toggle('on',p.id===t.getAttribute('aria-controls'))})})});
+})();
+</script>

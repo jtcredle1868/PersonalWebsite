@@ -1,0 +1,107 @@
+<!-- UP & COMING ZONE (Grades 6-8) — paste into a Squarespace Code Block (uncheck "Display Source").
+     Needs kidzone.css in Custom CSS. JavaScript in Code Blocks needs a Business plan or higher. -->
+<div class="kz kz-ms" id="kzMS">
+  <div class="kz-grid-bg" aria-hidden="true"></div>
+  <div class="kz-wrap">
+    <header class="kz-hero">
+      <span class="kz-tag">Grades 6 – 8 · Up &amp; Coming Zone</span>
+      <h1>Level up your <em>brain.</em></h1>
+      <p class="kz-lede">Middle school is a whole new game. Get the skills, the confidence and the study tricks to crush it — with a tutor who's got your back.</p>
+      <a class="kz-btn" href="#kzRush">Play Equation Rush</a>
+      <div class="kz-xp"><div>⚡ Your XP: <span id="kzXP">0</span> / 100 · Level <span id="kzLvl">1</span></div><div class="kz-bar"><i id="kzXPBar"></i></div></div>
+    </header>
+
+    <section class="kz-section kz-reveal" id="kzRush">
+      <h2 class="kz-title">Equation Rush ⏱️</h2>
+      <p class="kz-sub">Solve for x before the clock runs out. Every correct answer builds your streak and earns XP!</p>
+      <div class="kz-panel">
+        <div class="kz-rush-top"><span class="kz-chip">Score <b id="kzScore">0</b></span><span class="kz-chip">Streak 🔥 <b id="kzStreak">0</b></span><span class="kz-chip">Best <b id="kzBest">0</b></span><span class="kz-chip">Time <b id="kzTime">45</b>s</span></div>
+        <div class="kz-timer"><i id="kzTimerBar"></i></div>
+        <div class="kz-eq" id="kzEq">Ready?</div>
+        <form class="kz-row" id="kzForm" autocomplete="off">
+          <label class="kz-visually-hidden" for="kzAns">Your answer</label>
+          <input type="number" id="kzAns" inputmode="numeric" placeholder="x = ?" disabled>
+          <button class="kz-go" id="kzGo" type="submit">Start!</button>
+        </form>
+        <div class="kz-feedback" id="kzFb" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="kz-section kz-reveal">
+      <h2 class="kz-title">Pick Your Power-Up</h2>
+      <p class="kz-sub">Tap a card to see how a tutor boosts your game.</p>
+      <div class="kz-pwr">
+        <button class="kz-flip" type="button" aria-pressed="false"><div class="f"><span class="big">🧮</span><h3>Math Mastery</h3><small>Tap to flip</small></div><div class="b">Fractions, ratios, pre-algebra — get it explained in a way that finally clicks.</div></button>
+        <button class="kz-flip" type="button" aria-pressed="false"><div class="f"><span class="big">📖</span><h3>Reading &amp; Writing</h3><small>Tap to flip</small></div><div class="b">Write essays you're proud of and understand what you read — fast.</div></button>
+        <button class="kz-flip" type="button" aria-pressed="false"><div class="f"><span class="big">🧪</span><h3>Science Skills</h3><small>Tap to flip</small></div><div class="b">Make sense of labs, vocab and big ideas so tests feel easy.</div></button>
+        <button class="kz-flip" type="button" aria-pressed="false"><div class="f"><span class="big">🗂️</span><h3>Study Superpowers</h3><small>Tap to flip</small></div><div class="b">Notes, planning and focus tricks to get more done in less time.</div></button>
+      </div>
+    </section>
+
+    <section class="kz-section kz-reveal">
+      <h2 class="kz-title">Your Quest Log 🗺️</h2>
+      <p class="kz-sub">Check off what you've done this week. Finish them all to earn a badge!</p>
+      <div class="kz-panel">
+        <ul class="kz-quest" id="kzQuest">
+          <li><label><input type="checkbox"><span>Do my homework before gaming</span></label></li>
+          <li><label><input type="checkbox"><span>Read for 20 minutes</span></label></li>
+          <li><label><input type="checkbox"><span>Ask one great question in class</span></label></li>
+          <li><label><input type="checkbox"><span>Review my notes for 10 minutes</span></label></li>
+        </ul>
+        <div class="kz-bar"><i id="kzQBar"></i></div>
+        <div class="kz-badge" id="kzBadge">🏅 Quest Complete! You're on a roll!</div>
+      </div>
+    </section>
+
+    <div class="kz-cta kz-reveal">
+      <h2>Your next level starts here.</h2>
+      <p>Ask a parent or guardian to set up your first session with a CORE tutor.</p>
+      <a class="kz-btn" href="/contact">Parents: book a session</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('kzMS'); if(!root||root.dataset.ready)return; root.dataset.ready=1;
+  var $=function(id){return document.getElementById(id)};
+  var COLORS=['#ffd23f','#8b5cff','#2ee6c8','#ff5fa2'];
+  function confetti(){for(var i=0;i<26;i++){var s=document.createElement('i');s.className='kz-confetti';s.style.left=Math.random()*100+'vw';s.style.background=COLORS[i%4];document.body.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),2300)}}
+  /* XP */
+  var xp=0;try{xp=+localStorage.getItem('kzXP')||0}catch(e){}
+  function showXP(){var lvl=Math.floor(xp/100)+1;$('kzXP').textContent=xp%100;$('kzLvl').textContent=lvl;$('kzXPBar').style.width=(xp%100)+'%'}
+  function addXP(n){var before=Math.floor(xp/100);xp+=n;try{localStorage.setItem('kzXP',xp)}catch(e){}showXP();if(Math.floor(xp/100)>before)confetti()}
+  showXP();
+  /* reveal on scroll */
+  var els=root.querySelectorAll('.kz-reveal');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  /* equation rush */
+  var DUR=45,t=DUR,timer=null,score=0,streak=0,sol=0,running=false,best=0;try{best=+localStorage.getItem('kzBest')||0}catch(e){}
+  $('kzBest').textContent=best;
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function nextEq(){var x=rnd(2,12),a=rnd(2,9),b=rnd(1,15),k=rnd(0,2);sol=x;
+    $('kzEq').textContent=k===0?'x + '+b+' = '+(x+b):k===1?'x − '+b+' = '+(x-b):a+'x = '+(a*x);
+    $('kzAns').value='';$('kzAns').focus()}
+  function end(){running=false;clearInterval(timer);$('kzAns').disabled=true;$('kzGo').textContent='Play again';
+    if(score>best){best=score;try{localStorage.setItem('kzBest',best)}catch(e){}$('kzBest').textContent=best;$('kzFb').textContent='🏆 New best: '+score+'!';confetti()}else $('kzFb').textContent='Time! You scored '+score+'. Beat it!';
+    $('kzEq').textContent='Game over'}
+  function start(){score=0;streak=0;t=DUR;running=true;$('kzScore').textContent=0;$('kzStreak').textContent=0;$('kzTime').textContent=t;$('kzFb').textContent='';$('kzGo').textContent='Submit';$('kzAns').disabled=false;
+    var bar=$('kzTimerBar');bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition='width '+DUR+'s linear';bar.style.width='0%';
+    nextEq();clearInterval(timer);timer=setInterval(function(){t--;$('kzTime').textContent=t;if(t<=0)end()},1000)}
+  $('kzForm').addEventListener('submit',function(e){e.preventDefault();
+    if(!running){start();return}
+    var v=$('kzAns').value;if(v==='')return;
+    if(+v===sol){score++;streak++;addXP(2+Math.min(streak,5));$('kzFb').textContent=streak>=3?'🔥 '+streak+' in a row!':'✅ Correct!'}
+    else{streak=0;$('kzFb').textContent='❌ It was '+sol;$('kzEq').classList.add('kz-shake');setTimeout(function(){$('kzEq').classList.remove('kz-shake')},400)}
+    $('kzScore').textContent=score;$('kzStreak').textContent=streak;nextEq()});
+  /* flip cards */
+  root.querySelectorAll('.kz-flip').forEach(function(c){c.addEventListener('click',function(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on)})});
+  /* quest log */
+  var boxes=root.querySelectorAll('#kzQuest input'),saved=[];try{saved=JSON.parse(localStorage.getItem('kzQuest')||'[]')}catch(e){}
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',function(){
+    var st=[].map.call(boxes,function(x){return x.checked});try{localStorage.setItem('kzQuest',JSON.stringify(st))}catch(e){}
+    if(b.checked)addXP(5);update(true)})});
+  function update(celebrate){var n=[].filter.call(boxes,function(x){return x.checked}).length;$('kzQBar').style.width=(n/boxes.length*100)+'%';
+    var done=n===boxes.length;$('kzBadge').style.display=done?'block':'none';if(done&&celebrate)confetti()}
+  update(false);
+})();
+</script>

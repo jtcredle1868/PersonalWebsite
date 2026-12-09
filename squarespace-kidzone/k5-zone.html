@@ -1,0 +1,134 @@
+<!-- K-5 ZONE — paste into a Squarespace Code Block (uncheck "Display Source").
+     Needs kidzone.css in Custom CSS. JavaScript in Code Blocks needs a Business plan or higher. -->
+<div class="kz kz-k5" id="kzK5">
+  <div class="kz-sky" aria-hidden="true"><div class="kz-cloud c1"></div><div class="kz-cloud c2"></div><div class="kz-cloud c3"></div><div class="kz-sun">☀️</div></div>
+  <div class="kz-wrap">
+    <header class="kz-hero">
+      <div class="kz-bubble" id="kzOwlSay">Hoot hoot! Tap me!</div><br>
+      <span class="kz-owl" id="kzOwl" role="img" aria-label="Owl, your learning buddy">🦉</span>
+      <h1><span class="w1">Learn.</span> <span class="w2">Play.</span> <span class="w3">Shine</span> <span class="w4">⭐</span></h1>
+      <p class="kz-lede">Hi, Explorer! Games, puzzles and a friendly tutor who makes learning feel like an adventure. Ready?</p>
+      <a class="kz-btn" href="#kzGames">Start Playing!</a>
+      <div class="kz-stars">⭐ Stars earned: <b id="kzStarCount">0</b></div>
+    </header>
+
+    <section class="kz-section" id="kzGames">
+      <h2 class="kz-title">Pick a Game!</h2>
+      <p class="kz-sub">Every right answer wins a star. Collect as many as you can!</p>
+      <div class="kz-games">
+
+        <div class="kz-card"><h3>🎈 Balloon Pop Math</h3>
+          <div class="kz-q" id="kzBQ">3 + 4 = ?</div>
+          <div class="kz-sea" id="kzSea"></div>
+          <div class="kz-feedback" id="kzBFb" aria-live="polite">Pop the right balloon!</div>
+        </div>
+
+        <div class="kz-card"><h3>🔤 Word Builder</h3>
+          <div class="kz-pic" id="kzWPic">🐱</div>
+          <div class="kz-slots" id="kzWSlots"></div>
+          <div class="kz-tiles" id="kzWTiles"></div>
+          <div class="kz-feedback" id="kzWFb" aria-live="polite">Tap the letters in order!</div>
+        </div>
+
+        <div class="kz-card"><h3>🧠 Memory Match</h3>
+          <div class="kz-memory" id="kzMem"></div>
+          <div class="kz-feedback" id="kzMFb" aria-live="polite">Find the matching pairs!</div>
+          <div style="text-align:center"><button class="kz-btn alt" id="kzMReset" type="button" style="font-size:1rem;padding:8px 22px">Shuffle again</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kz-section">
+      <h2 class="kz-title">What Do You Want to Get Great At?</h2>
+      <p class="kz-sub">Your tutor can help with all of these!</p>
+      <div class="kz-subjects">
+        <div class="kz-subject"><span>📚</span>Reading</div>
+        <div class="kz-subject"><span>➕</span>Math</div>
+        <div class="kz-subject"><span>🔬</span>Science</div>
+        <div class="kz-subject"><span>✏️</span>Writing</div>
+      </div>
+    </section>
+
+    <section class="kz-section">
+      <h2 class="kz-title">How Tutoring Works</h2>
+      <p class="kz-sub">It's as easy as 1, 2, 3!</p>
+      <div class="kz-steps">
+        <div class="kz-step"><div class="kz-emoji">🤝</div><h3>Meet your tutor</h3><p>A friendly helper who is all about YOU.</p></div>
+        <div class="kz-step"><div class="kz-emoji">🎲</div><h3>Learn by playing</h3><p>Games, stories and challenges made for how you learn.</p></div>
+        <div class="kz-step"><div class="kz-emoji">🏆</div><h3>Celebrate wins</h3><p>Every step forward gets a big cheer!</p></div>
+      </div>
+    </section>
+
+    <div class="kz-cta">
+      <span class="kz-float" style="left:6%;top:14%">🎈</span><span class="kz-float" style="right:8%;top:20%;animation-delay:-2s">⭐</span><span class="kz-float" style="left:14%;bottom:12%;animation-delay:-1s">🌈</span>
+      <h2>Ready for your adventure?</h2>
+      <p>Show this page to a grown-up and ask them to book your first tutoring session!</p>
+      <a class="kz-btn" href="/contact">Grown-ups: book a session</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('kzK5'); if(!root||root.dataset.ready)return; root.dataset.ready=1;
+  var $=function(id){return document.getElementById(id)};
+  var COLORS=['#ff7a59','#ffcf33','#3ec6ff','#7ed957','#ff5e8a'];
+  var stars=0; try{stars=+localStorage.getItem('kzStars')||0}catch(e){}
+  function showStars(){$('kzStarCount').textContent=stars}
+  function win(n){stars+=n||1;showStars();try{localStorage.setItem('kzStars',stars)}catch(e){} confetti()}
+  function confetti(){for(var i=0;i<28;i++){var s=document.createElement('i');s.className='kz-confetti';s.style.left=Math.random()*100+'vw';s.style.background=COLORS[i%5];s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),2300)}}
+  showStars();
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  /* owl */
+  var says=['Hoot hoot! Tap me!','You are SO smart!','Let’s play a game!','Learning is fun!','Great job, Explorer!'],si=0;
+  $('kzOwl').addEventListener('click',function(){si=(si+1)%says.length;$('kzOwlSay').textContent=says[si]});
+
+  /* balloon math */
+  function balloons(){
+    var a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9),ans=a+b;
+    $('kzBQ').textContent=a+' + '+b+' = ?';
+    var opts=[ans],bad;while(opts.length<4){bad=ans+Math.floor(Math.random()*7)-3;if(bad>0&&opts.indexOf(bad)<0)opts.push(bad)}
+    shuffle(opts);var sea=$('kzSea');sea.innerHTML='';
+    opts.forEach(function(v,i){var el=document.createElement('button');el.type='button';el.className='kz-balloon';el.textContent=v;el.setAttribute('aria-label','Answer '+v);
+      el.style.left=(6+i*24)+'%';el.style.background=COLORS[(i+2)%5];el.style.animationDelay=(-i*.9)+'s';
+      el.addEventListener('click',function(){
+        if(v===ans){el.classList.add('pop');$('kzBFb').textContent='🎉 Pop! You got it!';win(1);setTimeout(balloons,1200)}
+        else{el.classList.add('kz-shake');$('kzBFb').textContent='Oops! Try another one 💪';setTimeout(function(){el.classList.remove('kz-shake')},400)}});
+      sea.appendChild(el)});
+  }
+  balloons();
+
+  /* word builder */
+  var words=[['🐱','CAT'],['☀️','SUN'],['🐟','FISH'],['⭐','STAR'],['🐶','DOG'],['🌳','TREE']],wi=0;
+  function word(){
+    var w=words[wi],letters=w[1].split(''),pos=0;
+    $('kzWPic').textContent=w[0];var slots=$('kzWSlots'),tiles=$('kzWTiles');slots.innerHTML='';tiles.innerHTML='';
+    letters.forEach(function(){var s=document.createElement('div');s.className='kz-slot';slots.appendChild(s)});
+    shuffle(letters.map(function(c,i){return{c:c,i:i}})).forEach(function(o){
+      var t=document.createElement('button');t.type='button';t.className='kz-tile';t.textContent=o.c;t.setAttribute('aria-label','Letter '+o.c);
+      t.addEventListener('click',function(){
+        if(o.c===w[1][pos]){var s=slots.children[pos];s.textContent=o.c;s.classList.add('filled');t.classList.add('used');pos++;
+          if(pos===w[1].length){$('kzWFb').textContent='🎉 You spelled '+w[1]+'!';win(2);wi=(wi+1)%words.length;setTimeout(function(){$('kzWFb').textContent='Tap the letters in order!';word()},1600)}}
+        else{t.classList.add('kz-shake');setTimeout(function(){t.classList.remove('kz-shake')},400)}});
+      tiles.appendChild(t)});
+  }
+  word();
+
+  /* memory match */
+  var pics=['🐶','🐸','🦄','🍎'],first=null,lock=false,matched=0;
+  function memory(){
+    var g=$('kzMem');g.innerHTML='';first=null;lock=false;matched=0;$('kzMFb').textContent='Find the matching pairs!';
+    shuffle(pics.concat(pics)).forEach(function(p){
+      var c=document.createElement('button');c.type='button';c.className='kz-mem';c.setAttribute('aria-label','Hidden card');
+      c.innerHTML='<span class="back">❓</span><span class="front">'+p+'</span>';
+      c.addEventListener('click',function(){
+        if(lock||c.classList.contains('flip'))return;c.classList.add('flip');c.setAttribute('aria-label','Card '+p);
+        if(!first){first=c;return}
+        if(first.querySelector('.front').textContent===p){first.classList.add('matched');c.classList.add('matched');first=null;matched++;
+          if(matched===pics.length){$('kzMFb').textContent='🎉 You found them all!';win(3)}else $('kzMFb').textContent='Match! ✨'}
+        else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove('flip');c.classList.remove('flip');f.setAttribute('aria-label','Hidden card');c.setAttribute('aria-label','Hidden card');lock=false},900)}});
+      g.appendChild(c)});
+  }
+  memory();$('kzMReset').addEventListener('click',memory);
+})();
+</script>
