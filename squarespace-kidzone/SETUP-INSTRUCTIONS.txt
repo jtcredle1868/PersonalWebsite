@@ -4,14 +4,14 @@ Files in this folder:
 
 | File | Goes in |
 | --- | --- |
-| `kidzone.css` | Website → Pages → **Custom CSS** (paste once, covers all 4 pages) |
+| `css/kidzone.css` | Website → Pages → **Custom CSS** (paste once, covers all 4 pages) |
 | `kidzone-main.html` | Kidzone hub page |
 | `k5-zone.html` | K-5 Zone page |
 | `up-and-coming-zone.html` | Up & Coming Zone (Grades 6-8) page |
 | `teen-zone.html` | Teen Zone (Grades 9-12) page |
 
 ## 1. Add the CSS
-Pages → scroll to **Custom CSS** (or Website → Design → Custom CSS) → paste the whole of `kidzone.css` → Save.
+Pages → scroll to **Custom CSS** (or Website → Design → Custom CSS) → paste the whole of `css/kidzone.css` → Save.
 
 ## 2. Create the pages and the dropdown
 1. Pages → **Main Navigation → + → Folder**. Name it **Kidzone**. (A folder is what makes the header dropdown.)
@@ -34,7 +34,7 @@ On each page: **Edit → add a Section → Blank → Add Block → Code**. Paste
 JavaScript inside Code Blocks needs the **Business plan or higher**. On lower plans the animations still run (CSS only) but the games won't.
 
 ## 4. Customize
-- **Colors:** each zone has a `/* THEME */` line in `kidzone.css` — change the hex values.
+- **Colors:** each zone has a `/* THEME */` line in `css/kidzone.css` — change the hex values.
 - **Buttons:** every "book a session" button points to `/contact`. Search for `/contact` to change it.
 - **Mascot:** the owl is an emoji in `k5-zone.html`; swap in your own image with `<img>`.
 - **Brand fonts:** Fredoka / Poppins / Space Grotesk / Inter load from the `@import` line at the top of the CSS.
